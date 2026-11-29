@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fermanagh and Omagh Projected seat gains and losses</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap"><style> *{box-sizing:border-box}body{margin:0;background:white;color:#20252b;font:14px "Nunito Sans",Arial,sans-serif}main{width:100%;max-width:680px;margin:auto;padding:clamp(8px,2vw,16px)}header{border-bottom:1px solid #ddd;padding-bottom:16px}.eyebrow{font-size:11px;letter-spacing:1.4px;font-weight:700;color:#666}h1,h2{font-family:Rubik,Arial,sans-serif;font-weight:normal;margin:8px 0}h1{font-size:30px}h2{font-size:23px}p{color:#62676c;margin:6px 0 16px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr;gap:24px;margin-top:0}section{min-width:0;border:0;border-radius:0;padding:0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:Rubik,Arial,sans-serif}.legend{display:grid;grid-template-columns:1fr;gap:5px 12px;margin:8px 0 14px}button{font:inherit;color:inherit;background:white;border:1px solid transparent;border-radius:5px;cursor:pointer;text-align:left;padding:5px;display:flex;align-items:center;gap:7px}button:hover,button:focus-visible,button.active{border-color:#aaa;background:#f5f5f5}.swatch{width:11px;height:11px;border-radius:2px;flex:none}.legend b{margin-left:auto}.mark{cursor:pointer;outline:none}.mark:focus-visible,.mark:hover{filter:brightness(.88)}footer{font-size:12px;color:#666;margin-top:16px;line-height:1.5}@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:8px 10px}}.legend b{font-family:Rubik,Arial,sans-serif}footer{overflow-wrap:anywhere} .grid{grid-template-columns:minmax(0,1fr);gap:0} .legend button{min-height:32px}  @media(max-width:479px){.legend{gap:2px}footer{margin-top:10px}}
+        body {
+            background: #FFFFFF;
+            color: #222222;
+            font-family: "Nunito Sans", Arial, sans-serif;
+        }
+
+        main {
+            max-width: 680px;
+            padding: 16px;
+        }
+
+        h1, h2, svg text {
+            font-family: "Rubik", Arial, sans-serif;
+        }
+
+        @media(max-width: 480px) {
+            main {
+                padding: 8px;
+            }
+        }
+        
+            main, section {
+                border: none;
+            }
+            
+</style><main><div class="grid"><section><svg id="changes" viewBox="0 0 400 278" role="group" aria-label="Projected seat gains and losses"></svg></section></div><footer>Source: The results of the NI Local Elections Model. 2023 Local Election results from Electoral Office Northern Ireland.</footer></main><script>const data=[{"p": "SDLP", "c": "#2AA72B", "a": 3, "b": 6}, {"p": "TUV", "c": "#11176D", "a": 0, "b": 2}, {"p": "UUP", "c": "#48A5EE", "a": 7, "b": 7}, {"p": "Alliance", "c": "#F6CB2F", "a": 2, "b": 1}, {"p": "Independent", "c": "#909090", "a": 1, "b": 0}, {"p": "SF", "c": "#326760", "a": 21, "b": 20}, {"p": "DUP", "c": "#D46A4C", "a": 6, "b": 4}];const ns='http://www.w3.org/2000/svg';const $=id=>document.getElementById(id);function el(parent,tag,attrs,txt){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(txt!==undefined)n.textContent=txt;parent.append(n);return n}const signed=n=>n>0?'+'+n:String(n);function select(d){document.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.party===d.p))}function interactive(n,d){n.setAttribute('class','mark');n.setAttribute('tabindex','0');n.setAttribute('role','button');n.setAttribute('aria-label',`${d.p}: ${d.b} projected seats, change ${signed(d.b-d.a)}`);for(const e of ['mouseenter','focus','click'])n.addEventListener(e,()=>select(d));n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(d)}})}const ch=$('changes');function draw(){ch.replaceChildren();const W=Math.max(240,Math.round(ch.getBoundingClientRect().width)),mid=(W+100)/2,scale=Math.min(36,(W-100-48)/6);ch.setAttribute('viewBox',`0 0 ${W} 278`);el(ch,'line',{x1:mid,x2:mid,y1:24,y2:266,stroke:'#aaa'});el(ch,'text',{x:(100+mid)/2,y:14,'text-anchor':'middle','font-size':11,fill:'#62676c'},'Losses');el(ch,'text',{x:(W+mid)/2,y:14,'text-anchor':'middle','font-size':11,fill:'#62676c'},'Gains');const sorted=data.filter(d=>d.a||d.b).sort((a,b)=>(b.b-b.a)-(a.b-a.a)||a.p.localeCompare(b.p));sorted.forEach((d,i)=>{const v=d.b-d.a,y=43+i*36;const g=el(ch,'g',{});interactive(g,d);el(g,'rect',{x:0,y:y-16,width:W,height:32,fill:'transparent'});el(g,'text',{x:0,y,'dominant-baseline':'central','font-size':13,fill:'#20252b'},d.p);if(v)el(g,'rect',{x:mid+Math.min(v,0)*scale,y:y-10,width:Math.abs(v)*scale,height:20,rx:2,fill:d.c});else el(g,'circle',{cx:mid,cy:y,r:4,fill:d.c});el(g,'text',{x:mid+v*scale+(v<0?-7:7),y,'dominant-baseline':'central','text-anchor':v<0?'end':'start','font-size':14,'font-weight':700,fill:'#20252b'},signed(v))});}draw();let lastWidth=0;new ResizeObserver(()=>{const w=ch.clientWidth;if(w!==lastWidth){lastWidth=w;draw()}}).observe(ch);
+const reportHeight=()=>{if(window.parent!==window)window.parent.postMessage({type:'nile27-chart-height',height:Math.ceil(document.querySelector('main').getBoundingClientRect().height)},'*')};new ResizeObserver(reportHeight).observe(document.querySelector('main'));window.addEventListener('load',reportHeight);document.fonts?.ready.then(reportHeight);
+</script></html>
