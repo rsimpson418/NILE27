@@ -36,9 +36,7 @@
     .tracker {
         display: grid;
         grid-template-columns:
-            repeat(11, minmax(
-                90px, 1fr
-            ));
+            repeat(8, minmax(0, 1fr));
         width: 100%;
         border-radius: 6px;
         overflow: hidden;
@@ -88,6 +86,39 @@
         font-size: 14px;
         line-height: 1.5;
         margin-top: 10px;
+    }
+
+    @media (max-width: 800px) {
+
+        .tracker {
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+            row-gap: 12px;
+        }
+
+        .party-column:nth-child(4n) {
+            border-right: none;
+        }
+
+        .party-header {
+            font-size: 15px;
+            padding: 8px 2px;
+        }
+
+        .projected {
+            font-size: 30px;
+            padding: 8px 2px;
+        }
+
+        .change {
+            font-size: 18px;
+            padding: 6px 2px;
+        }
+
+        .change span {
+            font-size: 14px;
+        }
+
     }
 
     </style>
@@ -331,6 +362,174 @@
 
         </div>
         
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#326760;
+                        color:#FFFFFF;">
+                SF
+            </div>
+
+            <div class="projected">
+                131
+            </div>
+
+            <div class="change">
+                <span style="color:#BC4949">
+                    ▼
+                </span>
+                13
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#D46A4C;
+                        color:#000000;">
+                DUP
+            </div>
+
+            <div class="projected">
+                76
+            </div>
+
+            <div class="change">
+                <span style="color:#BC4949">
+                    ▼
+                </span>
+                46
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#48A5EE;
+                        color:#000000;">
+                UUP
+            </div>
+
+            <div class="projected">
+                76
+            </div>
+
+            <div class="change">
+                <span style="color:#39845A">
+                    ▲
+                </span>
+                22
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#11176D;
+                        color:#FFFFFF;">
+                TUV
+            </div>
+
+            <div class="projected">
+                55
+            </div>
+
+            <div class="change">
+                <span style="color:#39845A">
+                    ▲
+                </span>
+                46
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#2AA72B;
+                        color:#000000;">
+                SDLP
+            </div>
+
+            <div class="projected">
+                49
+            </div>
+
+            <div class="change">
+                <span style="color:#39845A">
+                    ▲
+                </span>
+                10
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#F6CB2F;
+                        color:#000000;">
+                Alliance
+            </div>
+
+            <div class="projected">
+                43
+            </div>
+
+            <div class="change">
+                <span style="color:#BC4949">
+                    ▼
+                </span>
+                24
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#A2C364;
+                        color:#000000;">
+                Green
+            </div>
+
+            <div class="projected">
+                12
+            </div>
+
+            <div class="change">
+                <span style="color:#39845A">
+                    ▲
+                </span>
+                7
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#909090;
+                        color:#000000;">
+                Others
+            </div>
+
+            <div class="projected">
+                20
+            </div>
+
+            <div class="change">
+                <span style="color:#BC4949">
+                    ▼
+                </span>
+                2
+            </div>
+
+        </div>
+        
             </div>
         </div>
 
@@ -360,5 +559,6 @@
     </script>
 
     </body>
+
     </html>
     
