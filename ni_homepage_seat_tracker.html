@@ -1,0 +1,364 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap">
+
+    <style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: #FFFFFF;
+        color: #222222;
+        font-family: "Nunito Sans", sans-serif;
+    }
+
+    main {
+        width: 100%;
+        padding: 8px 0;
+    }
+
+    .tracker-scroll {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .tracker {
+        display: grid;
+        grid-template-columns:
+            repeat(11, minmax(
+                90px, 1fr
+            ));
+        width: 100%;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .party-column {
+        text-align: center;
+        border-right: 1px solid #E5E5E5;
+    }
+
+    .party-column:last-child {
+        border-right: none;
+    }
+
+    .party-header {
+        font-family: "Rubik", sans-serif;
+        font-size: 18px;
+        font-weight: 500;
+        padding: 10px 4px;
+        white-space: nowrap;
+    }
+
+    .projected {
+        font-family: "Rubik", sans-serif;
+        font-size: 34px;
+        font-weight: 600;
+        padding: 12px 4px;
+        background: #FFFFFF;
+    }
+
+    .change {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        font-size: 20px;
+        font-weight: 600;
+        padding: 8px 4px;
+        background: #F5F5F5;
+    }
+
+    .change span {
+        font-size: 16px;
+    }
+
+    footer {
+        font-size: 14px;
+        line-height: 1.5;
+        margin-top: 10px;
+    }
+
+    </style>
+    </head>
+
+    <body>
+
+    <main>
+
+        <div class="tracker-scroll">
+            <div class="tracker">
+                
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#326760;
+                        color:#FFFFFF;">
+                SF
+            </div>
+
+            <div class="projected">
+                131
+            </div>
+
+            <div class="change">
+                <span style="color:#BC4949">
+                    ▼
+                </span>
+                13
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#D46A4C;
+                        color:#000000;">
+                DUP
+            </div>
+
+            <div class="projected">
+                76
+            </div>
+
+            <div class="change">
+                <span style="color:#BC4949">
+                    ▼
+                </span>
+                46
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#48A5EE;
+                        color:#000000;">
+                UUP
+            </div>
+
+            <div class="projected">
+                76
+            </div>
+
+            <div class="change">
+                <span style="color:#39845A">
+                    ▲
+                </span>
+                22
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#11176D;
+                        color:#FFFFFF;">
+                TUV
+            </div>
+
+            <div class="projected">
+                55
+            </div>
+
+            <div class="change">
+                <span style="color:#39845A">
+                    ▲
+                </span>
+                46
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#2AA72B;
+                        color:#000000;">
+                SDLP
+            </div>
+
+            <div class="projected">
+                49
+            </div>
+
+            <div class="change">
+                <span style="color:#39845A">
+                    ▲
+                </span>
+                10
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#F6CB2F;
+                        color:#000000;">
+                Alliance
+            </div>
+
+            <div class="projected">
+                43
+            </div>
+
+            <div class="change">
+                <span style="color:#BC4949">
+                    ▼
+                </span>
+                24
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#909090;
+                        color:#000000;">
+                IND
+            </div>
+
+            <div class="projected">
+                14
+            </div>
+
+            <div class="change">
+                <span style="color:#BC4949">
+                    ▼
+                </span>
+                5
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#A2C364;
+                        color:#000000;">
+                Green
+            </div>
+
+            <div class="projected">
+                12
+            </div>
+
+            <div class="change">
+                <span style="color:#39845A">
+                    ▲
+                </span>
+                7
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#D63854;
+                        color:#FFFFFF;">
+                PBP
+            </div>
+
+            <div class="projected">
+                3
+            </div>
+
+            <div class="change">
+                <span style="color:#39845A">
+                    ▲
+                </span>
+                1
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#495333;
+                        color:#FFFFFF;">
+                Aontú
+            </div>
+
+            <div class="projected">
+                2
+            </div>
+
+            <div class="change">
+                <span style="color:#39845A">
+                    ▲
+                </span>
+                2
+            </div>
+
+        </div>
+        
+        <div class="party-column">
+
+            <div class="party-header"
+                 style="background:#3d60dc;
+                        color:#FFFFFF;">
+                PUP
+            </div>
+
+            <div class="projected">
+                1
+            </div>
+
+            <div class="change">
+                <span style="color:#909090">
+                    –
+                </span>
+                0
+            </div>
+
+        </div>
+        
+            </div>
+        </div>
+
+        <footer>
+            Source: Results of the NI Local Elections Model. Seat changes compared with the 2023 local elections.
+        </footer>
+
+    </main>
+
+    <script>
+
+    function reportHeight() {
+        window.parent.postMessage(
+            {
+                type: "nile27-seat-tracker-height",
+                height: document.body.scrollHeight
+            },
+            "*"
+        );
+    }
+
+    new ResizeObserver(reportHeight)
+        .observe(document.body);
+
+    window.addEventListener("load", reportHeight);
+
+    </script>
+
+    </body>
+    </html>
+    
